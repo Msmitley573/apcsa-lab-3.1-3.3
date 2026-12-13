@@ -63,6 +63,9 @@ public class ReadingLog
     // ---------------------------------------------------------------
 
     // TODO Part 1: declare the three private instance variables here
+    private String name;
+    private int goal;
+    private int pagesRead;
 
 
     // ---------------------------------------------------------------
@@ -102,17 +105,23 @@ public class ReadingLog
     public ReadingLog(String student, int pageGoal)
     {
         // TODO Part 2: give every instance variable its starting value
+        student = "Maya";
+        pageGoal = 300;
+        
     }
 
     public String getName()
     {
         // TODO Part 2: return the student's name
-        return "";
+        getName() = student.name;
+        
+        return name;
     }
 
     public int getGoal()
     {
         // TODO Part 2: return the goal
+
         return 0;
     }
 
@@ -150,8 +159,7 @@ public class ReadingLog
     // ---------------------------------------------------------------
     public void logPages(int pages)
     {
-        // TODO Part 3: add pages to pagesRead, but only if pages is positive
-    }
+        // TODO Part 3: add pages to pagesRead, but only if pages is positive    }
 
     // ---------------------------------------------------------------
     // PART 4: percentDone
