@@ -105,6 +105,7 @@ public class ReadingLog
     public ReadingLog(String student, int pageGoal)
     {
         // TODO Part 2: give every instance variable its starting value
+        ReadingLog log = new ReadingLog ("Maya", 300)
         student = "Maya";
         pageGoal = 300;
         
@@ -113,7 +114,7 @@ public class ReadingLog
     public String getName()
     {
         // TODO Part 2: return the student's name
-        getName() = student.name;
+        
         
         return name;
     }
@@ -122,13 +123,13 @@ public class ReadingLog
     {
         // TODO Part 2: return the goal
 
-        return 0;
+        return pageGoal;
     }
 
     public int getPagesRead()
     {
         // TODO Part 2: return how many pages have been read
-        return 0;
+        return pagesRead;
     }
 
     // ---------------------------------------------------------------
@@ -159,8 +160,13 @@ public class ReadingLog
     // ---------------------------------------------------------------
     public void logPages(int pages)
     {
-        // TODO Part 3: add pages to pagesRead, but only if pages is positive    }
-
+        // TODO Part 3: add pages to pagesRead, but only if pages is positive    
+        }
+        if (pages > 0)
+        {
+            return;
+        }
+        Pagesread += pages;
     // ---------------------------------------------------------------
     // PART 4: percentDone
     //
