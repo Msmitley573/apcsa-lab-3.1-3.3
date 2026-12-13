@@ -164,9 +164,9 @@ public class ReadingLog
         }
         if (pages > 0)
         {
-            return;
+            return logPages;
         }
-        Pagesread += pages;
+        pagesRead += pages;
     // ---------------------------------------------------------------
     // PART 4: percentDone
     //
