@@ -105,16 +105,14 @@ public class ReadingLog
     public ReadingLog(String student, int pageGoal)
     {
         // TODO Part 2: give every instance variable its starting value
-        ReadingLog log = new ReadingLog ("Maya", 300)
-        student = "Maya";
-        pageGoal = 300;
-        
+        this.name = student;
+        this.goal = pageGoal;
+        pagesRead = 0;
     }
 
     public String getName()
     {
         // TODO Part 2: return the student's name
-        
         
         return name;
     }
@@ -123,7 +121,7 @@ public class ReadingLog
     {
         // TODO Part 2: return the goal
 
-        return pageGoal;
+        return goal;
     }
 
     public int getPagesRead()
@@ -161,12 +159,16 @@ public class ReadingLog
     public void logPages(int pages)
     {
         // TODO Part 3: add pages to pagesRead, but only if pages is positive    
-        }
+        
         if (pages > 0)
         {
-            return logPages;
+            pagesRead += pages;
         }
-        pagesRead += pages;
+            
+        return;
+    
+        
+    }
     // ---------------------------------------------------------------
     // PART 4: percentDone
     //
@@ -187,7 +189,16 @@ public class ReadingLog
     public int percentDone()
     {
         // TODO Part 4: return the percent, at most 100
-        return 0;
+        if (goal > 0)
+        {
+             int percentDone = goal * 100 / pagesRead;
+            if (percentDone > 100)
+            {
+                percentDone = 100;
+            }
+        }
+        
+        return percentDone();
     }
 
     // ---------------------------------------------------------------
@@ -212,9 +223,25 @@ public class ReadingLog
     // ---------------------------------------------------------------
     public int pagesPerDay(int days)
     {
+        
         // TODO Part 5: return the pages per day, rounded up, or 0 if met
-        return 0;
-    }
+         int pagesPerDay = 0;
+        if (days > 0)
+        {
+            if (goal < pagesRead)
+            {
+                return 0;
+            }
+        
+        int x = (goal-pagesRead) % days;
+         pagesPerDay = (goal - pagesRead) / days; 
+            if (x > 0)
+            {
+                pagesPerDay += 1;
+            }
+         }
+        return pagesPerDay;
+}
 
     // ---------------------------------------------------------------
     // PART 6: getReport -- break a big behavior into smaller methods
@@ -241,8 +268,13 @@ public class ReadingLog
     // ---------------------------------------------------------------
     public String getReport()
     {
-        // TODO Part 6: build the report, calling percentDone() and goalMet()
-        return "";
+      // TODO Part 6: build the report, calling percentDone() and goalMet()
+        String text = name + ":" + pagesRead + "of" + goal + "(" + percentDone() + "%)";
+        if (goalMet())
+        {
+            text += "GOAL MET";
+        }
+            return text;
     }
 
     // Returns true if pagesRead has reached the goal.
@@ -251,6 +283,11 @@ public class ReadingLog
     private boolean goalMet()
     {
         // TODO Part 6: return whether the goal has been met
+        if (percentDone() == 100)
+        {
+            return true;
+        }
         return false;
+
     }
 }
