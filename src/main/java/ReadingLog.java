@@ -270,7 +270,7 @@ public class ReadingLog
     public String getReport()
     {
       // TODO Part 6: build the report, calling percentDone() and goalMet()
-        String text = name + ":" + " " + pagesRead + " " + "of" + " " + goal + " " + "(" + percentDone() + "%)";
+        String text = name + ":" + " " + pagesRead + " " + "of" + " " + goal + " " + "pages" + " " + "(" + percentDone() + "%)";
         if (goalMet())
         {
             text += " " + "GOAL MET";
