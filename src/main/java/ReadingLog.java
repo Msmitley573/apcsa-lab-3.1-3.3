@@ -273,7 +273,7 @@ public class ReadingLog
         String text = name + ":" + " " + pagesRead + " " + "of" + " " + goal + " " + "(" + percentDone() + "%)";
         if (goalMet())
         {
-            text += "GOAL MET";
+            text += " " + "GOAL MET";
         }
             return text;
     }
