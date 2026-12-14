@@ -191,14 +191,15 @@ public class ReadingLog
         // TODO Part 4: return the percent, at most 100
         if (goal > 0)
         {
-             int percentDone = goal * 100 / pagesRead;
+             int percentDone = pagesRead * 100 / goal;
             if (percentDone > 100)
             {
                 percentDone = 100;
             }
+            return percentDone;
         }
         
-        return percentDone();
+        return 0;
     }
 
     // ---------------------------------------------------------------
